@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="/app.css" />
+    <title>Solar Zine — Junte-se à conversa</title>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="masthead">
+        <p class="masthead__title">Solar Zine</p>
+        <p class="masthead__edition">Edição #<span data-edition>1</span></p>
+      </header>
+
+      <p class="error" data-error role="alert" hidden></p>
+
+      <!-- 1. Welcome -->
+      <section class="step" data-step="start">
+        <h1 class="step__title">Junte-se à conversa</h1>
+        <p class="step__text">Tire uma fotografia do verso da zine, já preenchido, e envie-a para nós.</p>
+        <div class="step__actions">
+          <button class="button button--primary button--large" type="button" data-take>Tirar fotografia</button>
+          <button class="text-button" type="button" data-choose>Escolher uma fotografia existente</button>
+        </div>
+        <p class="step__note">
+          Só recebemos a fotografia: não pedimos nome nem contactos, e a localização é retirada da imagem antes do
+          envio. As respostas são usadas apenas no projeto Transição.
+        </p>
+      </section>
+
+      <!-- 2. Getting the photo ready (compressing it on the phone) -->
+      <section class="step" data-step="preparing" hidden>
+        <p class="step__text" role="status">A preparar a fotografia…</p>
+      </section>
+
+      <!-- 3. Preview -->
+      <section class="step" data-step="preview" hidden>
+        <img class="preview" data-preview alt="A sua fotografia" />
+        <p class="step__text">A página está toda na fotografia e as respostas veem-se bem?</p>
+        <div class="step__actions">
+          <button class="button button--primary button--large" type="button" data-send>Enviar</button>
+          <button class="button button--large" type="button" data-retake>Tirar outra</button>
+        </div>
+      </section>
+
+      <!-- 4. Sending -->
+      <section class="step" data-step="sending" hidden>
+        <p class="step__text" role="status">A enviar… <span data-percent>0</span>%</p>
+        <div class="progress" aria-hidden="true"><div class="progress__bar" data-progress></div></div>
+      </section>
+
+      <!-- 5. Thanks -->
+      <section class="step" data-step="done" hidden>
+        <h1 class="step__title">Obrigado!</h1>
+        <p class="step__text">Recebemos a sua resposta. Faz parte da conversa sobre a transição energética.</p>
+        <div class="step__actions">
+          <button class="button button--large" type="button" data-again>Enviar outra fotografia</button>
+        </div>
+      </section>
+
+      <noscript>
+        <p class="error">Para enviar a fotografia, ative o JavaScript no seu navegador.</p>
+      </noscript>
+
+      <!-- The phone's own camera (capture) or its photos. Hidden; opened by the buttons above. -->
+      <input class="visually-hidden" type="file" accept="image/*" capture="environment" data-camera tabindex="-1" />
+      <input class="visually-hidden" type="file" accept="image/*" data-gallery tabindex="-1" />
+    </main>
+  </body>
+</html>

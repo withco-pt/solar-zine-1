@@ -1,0 +1,15 @@
+{
+  "name": "solar-zine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Solar Zine: receive photos of the filled-in zine, and a private gallery to see them.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env.local server/server.mjs",
+    "start": "node server/server.mjs",
+    "check": "node --check server/server.mjs && node --check server/photos.mjs && node --check server/auth.mjs && node --check server/zip.mjs && node --check public/app.js && node --check admin/admin.js"
+  }
+}

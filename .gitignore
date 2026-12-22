@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+.DS_Store
+*.log
+
+# Local-only project instructions for Claude (not shared)
+CLAUDE.md
+
+# Photos received in local development
+data/

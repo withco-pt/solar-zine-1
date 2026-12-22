@@ -1,0 +1,243 @@
+/* The team's gallery (/admin/). Desktop first; works on a phone too. */
+
+:root {
+  --bar-height: 64px;
+  --grid-min: 180px;
+  --viewer-bar-height: 64px;
+  --nav-size: 64px;
+}
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  min-height: var(--bar-height);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: var(--border);
+  background: var(--color-bg);
+}
+
+.bar__title {
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-medium);
+}
+
+.bar__summary {
+  color: var(--color-ink-muted);
+  font-size: var(--font-size-s);
+}
+
+.bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.gallery {
+  padding: var(--space-5);
+}
+
+.gallery__message {
+  color: var(--color-ink-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--grid-min), 1fr));
+  gap: var(--space-5) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.tile__image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: var(--border-muted);
+  background: var(--color-hover);
+}
+
+.tile:hover .tile__image,
+.tile:focus-visible .tile__image {
+  border-color: var(--color-ink);
+}
+
+.tile:focus-visible {
+  outline: none;
+}
+
+.tile__date {
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-muted);
+}
+
+/* Full-screen viewer */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+}
+
+.viewer__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--viewer-bar-height);
+  padding: var(--space-3) var(--space-5);
+  border-bottom: var(--border);
+}
+
+.viewer__meta {
+  font-weight: var(--font-weight-medium);
+}
+
+.viewer__date {
+  margin-left: var(--space-3);
+  color: var(--color-ink-muted);
+  font-weight: var(--font-weight-regular);
+}
+
+.viewer__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.viewer__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-5) calc(var(--nav-size) + var(--space-5));
+  touch-action: pan-y pinch-zoom;
+}
+
+.viewer__image {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+
+.viewer__nav {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--nav-size);
+  height: var(--nav-size);
+  margin-top: calc(var(--nav-size) / -2);
+  padding: var(--space-3);
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.viewer__nav:hover {
+  background: var(--color-hover);
+}
+
+.viewer__nav:disabled {
+  opacity: 0.2;
+  cursor: default;
+  background: none;
+}
+
+.viewer__nav svg {
+  width: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.viewer__nav--prev {
+  left: var(--space-3);
+}
+
+.viewer__nav--next {
+  right: var(--space-3);
+}
+
+/* Dialogs */
+.dialog {
+  max-width: 440px;
+  padding: 0;
+  border: var(--border);
+  border-radius: 0;
+  color: var(--color-ink);
+}
+
+.dialog::backdrop {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.dialog__title {
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-medium);
+}
+
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.dialog__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 700px) {
+  .gallery,
+  .bar,
+  .viewer__bar {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+
+  .viewer__stage {
+    padding: var(--space-3);
+  }
+
+  .viewer__nav {
+    top: auto;
+    bottom: var(--space-3);
+    margin-top: 0;
+  }
+}

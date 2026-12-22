@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="googlebot" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="/base.css" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <title>Solar Zine — Respostas</title>
+    <script src="/admin/admin.js" defer></script>
+  </head>
+  <body>
+    <header class="bar">
+      <h1 class="bar__title">Solar Zine — Respostas</h1>
+      <p class="bar__summary" data-summary>A carregar…</p>
+      <div class="bar__actions">
+        <button class="button" type="button" data-refresh>Atualizar</button>
+        <button class="button" type="button" data-export disabled>Descarregar tudo (ZIP)</button>
+        <form method="post" action="/api/logout">
+          <button class="button" type="submit">Sair</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="gallery">
+      <p class="gallery__message" data-message hidden></p>
+      <ul class="grid" data-grid></ul>
+    </main>
+
+    <!-- Full-screen viewer -->
+    <div class="viewer" data-viewer hidden role="dialog" aria-modal="true" aria-label="Fotografia">
+      <div class="viewer__bar">
+        <p class="viewer__meta"><span data-position></span> <span class="viewer__date" data-date></span></p>
+        <div class="viewer__actions">
+          <a class="button" data-download href="#" download>Descarregar</a>
+          <button class="button" type="button" data-delete>Eliminar</button>
+          <button class="button" type="button" data-close>Fechar</button>
+        </div>
+      </div>
+      <div class="viewer__stage" data-stage>
+        <img class="viewer__image" data-image alt="" />
+        <button class="viewer__nav viewer__nav--prev" type="button" data-prev aria-label="Anterior">
+          <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M47 12H2M12 2 2 12l10 10" /></svg>
+        </button>
+        <button class="viewer__nav viewer__nav--next" type="button" data-next aria-label="Seguinte">
+          <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M1 12h45M36 2l10 10-10 10" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Delete confirmation -->
+    <dialog class="dialog" data-delete-dialog>
+      <form method="dialog" class="dialog__body">
+        <h2 class="dialog__title">Eliminar esta fotografia?</h2>
+        <p>Deixa de aparecer na galeria e nas transferências. O ficheiro fica guardado no servidor, na pasta deleted/.</p>
+        <div class="dialog__actions">
+          <button class="button" value="cancel">Cancelar</button>
+          <button class="button button--primary" value="delete">Eliminar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Export in several parts (only when the photos exceed one ZIP file) -->
+    <dialog class="dialog" data-export-dialog>
+      <form method="dialog" class="dialog__body">
+        <h2 class="dialog__title">Descarregar tudo</h2>
+        <p>São muitas fotografias para um só ficheiro. Descarregue cada parte:</p>
+        <ul class="dialog__list" data-parts></ul>
+        <div class="dialog__actions">
+          <button class="button" value="close">Fechar</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

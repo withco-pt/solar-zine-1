@@ -1,0 +1,198 @@
+/* Shared by every page (public, login, admin): tokens, reset, buttons.
+   Every colour, size and spacing value is a token here. */
+
+:root {
+  --color-bg: #ffffff;
+  --color-ink: #000000;
+  --color-ink-muted: #6b6b6b;
+  --color-line: #000000;
+  --color-line-muted: #d9d9d9;
+  --color-hover: #f2f2f2;
+  --color-problem: #b00020;
+  --color-overlay: rgba(0, 0, 0, 0.92);
+
+  --font-family: 'Host Grotesk', system-ui, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height: 1.2;
+
+  --font-size-xs: 12px;
+  --font-size-s: 14px;
+  --font-size-m: 16px;
+  --font-size-l: 20px;
+  --font-size-xl: 28px;
+  --font-size-xxl: 36px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --border: 1px solid var(--color-line);
+  --border-muted: 1px solid var(--color-line-muted);
+  --button-height: 56px;
+  --page-max-width: 560px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-family);
+  font-size: var(--font-size-m);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height);
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Buttons: an outlined one, and the primary (black) one. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border);
+  border-radius: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.button:hover {
+  background: var(--color-hover);
+}
+
+.button:focus-visible,
+.text-button:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.button--primary {
+  background: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.button--primary:hover {
+  background: var(--color-ink);
+  opacity: 0.85;
+}
+
+.button--large {
+  width: 100%;
+  min-height: var(--button-height);
+  font-size: var(--font-size-l);
+}
+
+.button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.text-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Login page (server/login.html). */
+.login-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-4);
+}
+
+.login {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 360px;
+  padding: var(--space-5);
+  border: var(--border);
+}
+
+.login__title {
+  font-size: var(--font-size-l);
+  font-weight: var(--font-weight-medium);
+}
+
+.login__label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--font-size-s);
+}
+
+.login__input {
+  padding: var(--space-2);
+  border: var(--border-muted);
+  border-radius: 0;
+  font: inherit;
+}
+
+.login__input:focus {
+  outline: none;
+  border-color: var(--color-ink);
+}
+
+.login__error {
+  color: var(--color-problem);
+  font-size: var(--font-size-s);
+}
+
+.login .button {
+  align-self: flex-start;
+}
