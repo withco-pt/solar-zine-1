@@ -12,30 +12,44 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;700&display=swap" />
     <link rel="stylesheet" href="/base.css" />
     <link rel="stylesheet" href="/app.css" />
-    <title>Solar Zine — Junte-se à conversa</title>
+    <title>Solar Zine #1 – Transição</title>
     <script src="/app.js" defer></script>
   </head>
   <body>
+    <!-- The zine's glow, looping behind the page. The video is the smooth colour only (about 100 KB);
+         the grain is drawn on top by the page (grain.png), so it stays sharp at any size. -->
+    <div class="backdrop" aria-hidden="true">
+      <video class="backdrop__video" src="/glow.mp4" muted loop playsinline preload="auto" disableremoteplayback data-glow></video>
+      <div class="backdrop__grain"></div>
+    </div>
+
     <main class="page">
       <header class="masthead">
-        <p class="masthead__title">Solar Zine</p>
-        <p class="masthead__edition">Edição #<span data-edition>1</span></p>
+        <div>
+          <p class="masthead__title">Solar Zine</p>
+          <p class="masthead__edition">Edição #<span data-edition>1</span></p>
+        </div>
+        <img class="masthead__logo" src="/logo.svg" width="62" height="63" alt="Transição" />
       </header>
 
       <p class="error" data-error role="alert" hidden></p>
 
       <!-- 1. Welcome -->
       <section class="step" data-step="start">
-        <h1 class="step__title">Junte-se à conversa</h1>
-        <p class="step__text">Tire uma fotografia do verso da zine, já preenchido, e envie-a para nós.</p>
-        <div class="step__actions">
-          <button class="button button--primary button--large" type="button" data-take>Tirar fotografia</button>
-          <button class="text-button" type="button" data-choose>Escolher uma fotografia existente</button>
+        <div class="step__intro">
+          <h1 class="step__title">Junte-se à conversa</h1>
+          <p class="step__text">Tire uma fotografia do verso da zine, já preenchido, e envie-a para nós.</p>
         </div>
-        <p class="step__note">
-          Só recebemos a fotografia: não pedimos nome nem contactos, e a localização é retirada da imagem antes do
-          envio. As respostas são usadas apenas no projeto Transição.
-        </p>
+        <div class="step__end">
+          <div class="step__actions">
+            <button class="button button--primary button--large" type="button" data-take>Tirar fotografia</button>
+            <button class="text-button" type="button" data-choose>Escolher uma fotografia existente</button>
+          </div>
+          <p class="step__note">
+            Só recebemos a fotografia: não pedimos nome nem contactos, e a localização é retirada da imagem antes do
+            envio. As respostas são usadas apenas no projeto Transição.
+          </p>
+        </div>
       </section>
 
       <!-- 2. Getting the photo ready (compressing it on the phone) -->
@@ -46,10 +60,12 @@
       <!-- 3. Preview -->
       <section class="step" data-step="preview" hidden>
         <img class="preview" data-preview alt="A sua fotografia" />
-        <p class="step__text">A página está toda na fotografia e as respostas veem-se bem?</p>
-        <div class="step__actions">
-          <button class="button button--primary button--large" type="button" data-send>Enviar</button>
-          <button class="button button--large" type="button" data-retake>Tirar outra</button>
+        <div class="step__end">
+          <p class="step__text">A página está toda na fotografia e as respostas veem-se bem?</p>
+          <div class="step__actions">
+            <button class="button button--primary button--large" type="button" data-send>Enviar</button>
+            <button class="button button--large" type="button" data-retake>Tirar outra</button>
+          </div>
         </div>
       </section>
 
@@ -61,9 +77,11 @@
 
       <!-- 5. Thanks -->
       <section class="step" data-step="done" hidden>
-        <h1 class="step__title">Obrigado!</h1>
-        <p class="step__text">Recebemos a sua resposta. Faz parte da conversa sobre a transição energética.</p>
-        <div class="step__actions">
+        <div class="step__intro">
+          <h1 class="step__title">Obrigado!</h1>
+          <p class="step__text">Recebemos a sua resposta. Faz parte da conversa sobre a transição energética.</p>
+        </div>
+        <div class="step__actions step__end">
           <button class="button button--large" type="button" data-again>Enviar outra fotografia</button>
         </div>
       </section>

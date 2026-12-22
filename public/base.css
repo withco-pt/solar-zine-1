@@ -34,8 +34,31 @@
 
   --border: 1px solid var(--color-line);
   --border-muted: 1px solid var(--color-line-muted);
-  --button-height: 56px;
+  --button-height: 51px;
   --page-max-width: 560px;
+
+  /* Public page (Figma: ZINE / MOBILE LANDING PAGE, 393 px wide). */
+  --line-height-tight: 1.06;
+  --font-size-note: 13px;
+  --font-size-detail: 15px;
+  --font-size-title: 30px;
+  --page-padding-x: 20px;
+  --page-padding-top: 22px;
+  --page-padding-bottom: 33px;
+  --masthead-gap: 79px; /* masthead to the first rule */
+  --intro-max-width: 300px;
+
+  /* Public page on wide screens (900 px and up): text on the left, buttons and note on the right. */
+  --page-max-width-wide: 1440px;
+  --page-padding-x-wide: 40px;
+  --page-padding-top-wide: 32px;
+  --font-size-title-wide: 56px;
+  --font-size-text-wide: 24px;
+  --intro-max-width-wide: 620px;
+  --end-width-wide: 400px;
+  --column-gap-wide: 80px;
+  --grain-size: 128px;
+  --grain-opacity: 0.5;
 }
 
 *,
@@ -127,6 +150,7 @@ img {
   width: 100%;
   min-height: var(--button-height);
   font-size: var(--font-size-l);
+  font-weight: var(--font-weight-bold);
 }
 
 .button:disabled {

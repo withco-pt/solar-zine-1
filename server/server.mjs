@@ -94,6 +94,7 @@ const MIME = {
   '.ico': 'image/x-icon',
   '.webp': 'image/webp',
   '.jpg': 'image/jpeg',
+  '.mp4': 'video/mp4',
 };
 const COMPRESSIBLE = new Set(['.html', '.js', '.css', '.svg', '.txt']);
 
@@ -124,10 +125,30 @@ function sendFile(req, res, file) {
     res.writeHead(304, headers);
     return res.end();
   }
-  if (COMPRESSIBLE.has(ext) && /\bgzip\b/.test(req.headers['accept-encoding'] ?? '')) {
-    body = gzipSync(body);
-    headers['Content-Encoding'] = 'gzip';
-    headers.Vary = 'Accept-Encoding';
+  if (COMPRESSIBLE.has(ext)) {
+    if (/\bgzip\b/.test(req.headers['accept-encoding'] ?? '')) {
+      body = gzipSync(body);
+      headers['Content-Encoding'] = 'gzip';
+      headers.Vary = 'Accept-Encoding';
+    }
+  } else {
+    // Byte ranges: Safari on iPhone only plays a video if the server answers them.
+    headers['Accept-Ranges'] = 'bytes';
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? '');
+    if (range && (range[1] || range[2])) {
+      const size = body.length;
+      const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+      const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+      if (start > end || start >= size) {
+        res.writeHead(416, { ...headers, 'Content-Range': `bytes */${size}` });
+        return res.end();
+      }
+      body = body.subarray(start, end + 1);
+      headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
+      headers['Content-Length'] = body.length;
+      res.writeHead(206, headers);
+      return res.end(req.method === 'HEAD' ? undefined : body);
+    }
   }
   headers['Content-Length'] = body.length;
   res.writeHead(200, headers);

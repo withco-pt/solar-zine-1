@@ -59,21 +59,55 @@ async function api(path, options) {
 
 // ---- grid --------------------------------------------------------------------------------------
 
-async function load() {
-  els.refresh.disabled = true;
+// New photos appear on their own: the list is checked every POLL_MS while the page is visible,
+// and right away when the team comes back to the tab. "Atualizar" still works by hand.
+const POLL_MS = 20_000;
+let firstLoad = true;
+/** @type {Promise<void> | null} */
+let inFlight = null;
+
+/**
+ * Fetches the list and updates the page.
+ * @param {{ background?: boolean }} [options] background: an automatic check, skipped if one is
+ *   already running and kept quiet on errors. Otherwise it waits for a running one, then loads fresh.
+ */
+async function load(options = {}) {
+  if (inFlight) {
+    if (options.background) return;
+    await inFlight.catch(() => {});
+  }
+  const current = fetchAndRender(options);
+  inFlight = current;
+  try {
+    await current;
+  } finally {
+    if (inFlight === current) inFlight = null;
+  }
+}
+
+async function fetchAndRender({ background = false }) {
+  if (!background) els.refresh.disabled = true;
   try {
     const data = await api('/api/admin/submissions');
+    const changed = data.items.map((item) => item.id).join() !== items.map((item) => item.id).join();
+    const openId = items[openIndex]?.id;
     items = data.items;
-    render(data);
+    renderSummary(data);
+    showMessage(items.length === 0 ? 'Ainda não chegaram fotografias.' : '');
+    if (changed || firstLoad) {
+      renderGrid();
+      if (openId) keepViewerOn(openId);
+    }
     // An address with #<id> opens that photo (after a reload, or a link from a colleague).
     const fromHash = decodeURIComponent(location.hash.slice(1));
-    if (fromHash && openIndex === -1) {
+    if (firstLoad && fromHash && openIndex === -1) {
       const index = items.findIndex((item) => item.id === fromHash);
       if (index !== -1) openViewer(index);
     }
+    firstLoad = false;
   } catch (err) {
     console.error(err);
-    showMessage('Não foi possível carregar as fotografias. Tente atualizar a página.');
+    if (!background) showMessage('Não foi possível carregar as fotografias. Tente atualizar a página.');
   } finally {
     els.refresh.disabled = false;
   }
@@ -84,41 +118,60 @@ function showMessage(text) {
   els.message.hidden = !text;
 }
 
-function render({ usedBytes, freeBytes }) {
+function renderSummary({ usedBytes, freeBytes }) {
   const count = items.length;
   els.summary.textContent =
     `${count} ${count === 1 ? 'fotografia' : 'fotografias'} · ${formatBytes(usedBytes)}` +
     ` · ${formatBytes(freeBytes)} livres no servidor`;
   els.exportButton.disabled = count === 0;
-  showMessage(count === 0 ? 'Ainda não chegaram fotografias.' : '');
+}
+
+/** Tiles already on the page, by photo id: kept as they are, so their thumbnails don't load again. */
+const tiles = new Map();
+
+function renderGrid() {
+  const ids = new Set(items.map((item) => item.id));
+  for (const id of tiles.keys()) if (!ids.has(id)) tiles.delete(id);
 
   const fragment = document.createDocumentFragment();
-  items.forEach((item, index) => {
-    const li = document.createElement('li');
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'tile';
-    button.addEventListener('click', () => openViewer(index));
-
-    const img = document.createElement('img');
-    img.className = 'tile__image';
-    img.src = thumbUrl(item.id);
-    img.alt = `Fotografia de ${formatDate(item.at)}`;
-    img.loading = 'lazy';
-    img.decoding = 'async';
-
-    const date = document.createElement('span');
-    date.className = 'tile__date';
-    date.textContent = item.edition > 1 ? `${formatDate(item.at)} · Edição #${item.edition}` : formatDate(item.at);
-
-    button.append(img, date);
-    li.append(button);
-    fragment.append(li);
-  });
+  for (const item of items) {
+    if (!tiles.has(item.id)) tiles.set(item.id, makeTile(item));
+    fragment.append(tiles.get(item.id));
+  }
   els.grid.replaceChildren(fragment);
 }
 
-els.refresh.addEventListener('click', load);
+function makeTile(item) {
+  const li = document.createElement('li');
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'tile';
+  button.addEventListener('click', () => openViewer(items.findIndex((i) => i.id === item.id)));
+
+  const img = document.createElement('img');
+  img.className = 'tile__image';
+  img.src = thumbUrl(item.id);
+  img.alt = `Fotografia de ${formatDate(item.at)}`;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+
+  const date = document.createElement('span');
+  date.className = 'tile__date';
+  date.textContent = item.edition > 1 ? `${formatDate(item.at)} · Edição #${item.edition}` : formatDate(item.at);
+
+  button.append(img, date);
+  li.append(button);
+  return li;
+}
+
+els.refresh.addEventListener('click', () => load());
+
+setInterval(() => {
+  if (document.visibilityState === 'visible') load({ background: true });
+}, POLL_MS);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') load({ background: true });
+});
 
 // ---- viewer ------------------------------------------------------------------------------------
 
@@ -147,6 +200,19 @@ function openViewer(index) {
     els.viewer.hidden = false;
     document.body.style.overflow = 'hidden';
   }
+}
+
+/** The list changed while a photo is open: stay on that photo (its number may change). */
+function keepViewerOn(id) {
+  const index = items.findIndex((item) => item.id === id);
+  if (index === -1) {
+    closeViewer(); // someone else deleted it
+    return;
+  }
+  openIndex = index;
+  els.position.textContent = `${index + 1} / ${items.length}`;
+  els.prev.disabled = index === 0;
+  els.next.disabled = index === items.length - 1;
 }
 
 function closeViewer() {

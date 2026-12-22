@@ -40,6 +40,15 @@ const els = {
 const edition = (/^\/(\d{1,3})\/?$/.exec(location.pathname) || [])[1] || '1';
 $('[data-edition]').textContent = edition;
 
+// The glow in the background. It starts white and rises, so it plays without a poster; a still
+// frame is shown instead when the phone asks for less motion or won't autoplay (e.g. Low Power Mode).
+const glow = $('[data-glow]');
+const showStill = () => {
+  glow.poster = '/glow-still.jpg';
+};
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) showStill();
+else glow.play()?.catch(showStill);
+
 /** The photo being sent: { photo: Blob, thumb: Blob, key: string, url: string } */
 let current = null;
 let sending = false;
