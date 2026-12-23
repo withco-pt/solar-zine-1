@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "solar-zine-preview",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "PORT=5199",
+        "DATA_DIR=/private/tmp/claude-502/s/962839496516/scratchpad/preview-data",
+        "node",
+        "server/server.mjs"
+      ],
+      "port": 5199
+    }
+  ]
+}
