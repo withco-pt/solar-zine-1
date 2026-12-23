@@ -23,6 +23,10 @@
       <div class="backdrop__grain"></div>
     </div>
 
+    <!-- The page scrolls inside this box, which is exactly as tall as the visible screen (above
+         the browser's bars), instead of the whole document. So Safari's bars never collapse and
+         nothing slides under them: the logos stay above the address bar, on the glow. -->
+    <div class="app" data-app>
     <main class="page">
       <header class="masthead">
         <div>
@@ -71,14 +75,12 @@
         <div class="progress" aria-hidden="true"><div class="progress__bar" data-progress></div></div>
       </section>
 
-      <!-- 5. Thanks -->
+      <!-- 5. Thanks. No button: to send another photo, people reload the page (this keeps the same
+           page from being sent twice by mistake). -->
       <section class="step" data-step="done" hidden>
         <div class="step__intro">
           <h1 class="step__title">Obrigado pela sua participação</h1>
           <p class="step__text">Recebemos a sua fotografia com sucesso.</p>
-        </div>
-        <div class="step__actions step__end">
-          <button class="button button--large" type="button" data-again>Tirar outra fotografia</button>
         </div>
       </section>
 
@@ -111,5 +113,6 @@
         </div>
       </div>
     </footer>
+    </div>
   </body>
 </html>

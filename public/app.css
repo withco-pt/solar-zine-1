@@ -1,17 +1,41 @@
 /* The public page: one column, mobile first. Layout from Figma (ZINE / MOBILE LANDING PAGE). */
 
-/* ---- background: the glow video with grain on top -------------------------------------------- */
+/* ---- the scrolling box ------------------------------------------------------------------------
+   The document itself never scrolls: the page scrolls inside .app, which is exactly as tall as the
+   visible screen (--app-height, set by app.js; 100svh until then). Safari's bars then stay put and
+   nothing (the logos) ever slides under them. */
 
-/* Fixed to the bottom of the screen: the page, footer included, scrolls over it.
-   As tall as the screen with the browser's bars hidden (lvh), so it never resizes while scrolling;
-   when the bars show, only its top (white) goes under them. */
-.backdrop {
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.app {
   position: fixed;
+  top: 0;
   right: 0;
-  bottom: 0;
   left: 0;
   height: 100vh;
-  height: 100lvh;
+  height: var(--app-height, 100svh);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---- background: the glow video with grain on top -------------------------------------------- */
+
+/* Fixed behind the scrolling box, the same height: the page, footer included, scrolls over it,
+   and its bottom (the red) sits right above the browser's bars. */
+.backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 100vh;
+  height: var(--app-height, 100svh);
   overflow: hidden;
   isolation: isolate; /* the grain blends with the video only, never with the text */
   background: var(--color-bg);
@@ -63,8 +87,7 @@
   display: flex;
   flex-direction: column;
   max-width: var(--page-max-width);
-  min-height: 100vh;
-  min-height: 100svh; /* one screen, with the browser's bars showing: the buttons are always in view */
+  min-height: 100%; /* one screen (the scrolling box): the buttons are always in view */
   margin: 0 auto;
   padding: var(--page-padding-top) var(--page-padding-x)
     calc(var(--page-padding-bottom) + env(safe-area-inset-bottom));

@@ -35,7 +35,17 @@ const els = {
   progress: $('[data-progress]'),
   error: $('[data-error]'),
   footer: $('[data-footer]'),
+  app: $('[data-app]'),
 };
+
+// The page scrolls inside .app, sized to the visible screen. 100svh does that in CSS; this keeps it
+// exact when the screen changes (rotating, the browser's bars appearing or going). It reads the
+// layout viewport (clientHeight), not innerHeight, which shrinks when someone pinch-zooms.
+function fitToScreen() {
+  document.documentElement.style.setProperty('--app-height', `${document.documentElement.clientHeight}px`);
+}
+fitToScreen();
+window.addEventListener('resize', fitToScreen);
 
 /** The zine edition, from the address in its QR code: /1, /2… (default 1). */
 const edition = (/^\/(\d{1,3})\/?$/.exec(location.pathname) || [])[1] || '1';
@@ -60,7 +70,7 @@ function show(step) {
   });
   els.footer.hidden = step !== 'start'; // the logos and the note: on the welcome step only
   document.body.dataset.screen = step; // lets the CSS lay out each step
-  window.scrollTo(0, 0);
+  els.app.scrollTop = 0;
 }
 
 function showError(message) {
@@ -184,13 +194,6 @@ async function encode(image, { maxSide, target, limit }) {
 // ---- sending ---------------------------------------------------------------------------------
 
 els.send.addEventListener('click', send);
-// "Tirar outra fotografia" on the thanks step: straight to the camera, like the first time.
-$('[data-again]').addEventListener('click', () => {
-  setCurrent(null);
-  clearError();
-  els.camera.click();
-});
-
 window.addEventListener('beforeunload', (event) => {
   if (sending) event.preventDefault();
 });
