@@ -47,6 +47,22 @@
   --page-padding-bottom: 33px;
   --masthead-gap: 79px; /* masthead to the first rule */
   --intro-max-width: 300px;
+  --start-end-lift: 45px; /* welcome: the link 78 px above the end of the first screen */
+  --preview-gap: 22px; /* photo to the question */
+  --preview-actions-gap: 44px; /* question to the buttons */
+  --preview-min-height: 160px;
+
+  /* Footer (welcome step): Évora 27, partner logos, co-funders, rule, note. */
+  --footer-padding-top: 46px;
+  --footer-padding-bottom: 25px;
+  --footer-gap-evora: 33px;
+  --footer-gap-rows: 25px;
+  --footer-gap-rule: 34px;
+  --footer-note-gap: 15px;
+  --footer-evora-width: 251px;
+  --footer-evora-inset: 7px;
+  --footer-logo-inset: 2px;
+  --footer-funders-width: 349px;
 
   /* Public page on wide screens (900 px and up): text on the left, buttons and note on the right. */
   --page-max-width-wide: 1440px;

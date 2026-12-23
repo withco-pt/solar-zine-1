@@ -34,6 +34,7 @@ const els = {
   percent: $('[data-percent]'),
   progress: $('[data-progress]'),
   error: $('[data-error]'),
+  footer: $('[data-footer]'),
 };
 
 /** The zine edition, from the address in its QR code: /1, /2… (default 1). */
@@ -57,6 +58,8 @@ function show(step) {
   els.steps.forEach((section) => {
     section.hidden = section.dataset.step !== step;
   });
+  els.footer.hidden = step !== 'start'; // the logos and the note: on the welcome step only
+  document.body.dataset.screen = step; // lets the CSS lay out each step
   window.scrollTo(0, 0);
 }
 
@@ -181,10 +184,11 @@ async function encode(image, { maxSide, target, limit }) {
 // ---- sending ---------------------------------------------------------------------------------
 
 els.send.addEventListener('click', send);
+// "Tirar outra fotografia" on the thanks step: straight to the camera, like the first time.
 $('[data-again]').addEventListener('click', () => {
   setCurrent(null);
   clearError();
-  show('start');
+  els.camera.click();
 });
 
 window.addEventListener('beforeunload', (event) => {

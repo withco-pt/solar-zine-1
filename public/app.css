@@ -2,9 +2,16 @@
 
 /* ---- background: the glow video with grain on top -------------------------------------------- */
 
+/* Fixed to the bottom of the screen: the page scrolls over it and the footer (white) covers it.
+   As tall as the screen with the browser's bars hidden (lvh), so it never resizes while scrolling;
+   when the bars show, only its top (white) goes under them. */
 .backdrop {
   position: fixed;
-  inset: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 100vh;
+  height: 100lvh;
   overflow: hidden;
   isolation: isolate; /* the grain blends with the video only, never with the text */
   background: var(--color-bg);
@@ -57,7 +64,7 @@
   flex-direction: column;
   max-width: var(--page-max-width);
   min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100svh; /* one screen, with the browser's bars showing: the buttons are always in view */
   margin: 0 auto;
   padding: var(--page-padding-top) var(--page-padding-x)
     calc(var(--page-padding-bottom) + env(safe-area-inset-bottom));
@@ -131,22 +138,103 @@
   font-size: var(--font-size-detail);
 }
 
-/* A rule, then the note. */
-.step__note {
-  margin-top: calc(var(--space-6) - var(--space-5)); /* 32 px below the link, with the gap */
-  padding-top: calc(var(--space-4) + 2px);
-  border-top: var(--border);
-  font-size: var(--font-size-note);
+/* Welcome: the buttons sit a little higher, hinting at the logos below. */
+[data-screen='start'] .step__end {
+  margin-bottom: var(--start-end-lift);
+}
+
+/* Preview: no rule, the photo right under the masthead, taking only the height that is left,
+   so the question and both buttons fit on the screen without scrolling. */
+[data-screen='preview'] .masthead {
+  margin-bottom: var(--space-5);
+}
+
+.step[data-step='preview'] {
+  min-height: 0;
+  gap: var(--preview-gap);
+  padding-top: 0;
+  border-top: 0;
 }
 
 .preview {
-  align-self: flex-start;
-  width: 100%;
-  max-height: 45vh;
-  max-height: 45dvh;
-  object-fit: contain;
+  display: flex;
+  flex: 1 1 0;
+  min-height: var(--preview-min-height);
   border: var(--border);
-  background: var(--color-hover);
+  background: var(--color-bg);
+}
+
+.preview__image {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+
+[data-screen='preview'] .step__end {
+  gap: var(--preview-actions-gap);
+}
+
+[data-screen='preview'] .step__actions {
+  gap: var(--space-3);
+}
+
+/* ---- footer: partners and the privacy note ---------------------------------------------------- */
+
+.footer {
+  position: relative; /* above the backdrop */
+  background: var(--color-bg);
+  line-height: var(--line-height-tight);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--footer-gap-evora);
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: var(--footer-padding-top) var(--page-padding-x)
+    calc(var(--footer-padding-bottom) + env(safe-area-inset-bottom));
+}
+
+.footer__evora {
+  width: var(--footer-evora-width);
+  height: auto;
+  margin-left: var(--footer-evora-inset); /* as in Figma: the wordmark sits a little in */
+}
+
+.footer__logos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--footer-gap-rows);
+}
+
+.footer__partners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0 var(--footer-logo-inset);
+}
+
+.footer__logo {
+  height: auto;
+}
+
+.footer__funders {
+  width: 100%;
+  max-width: var(--footer-funders-width);
+  height: auto;
+  margin-left: var(--footer-logo-inset);
+}
+
+/* A rule, then the note. */
+.footer__note {
+  margin-top: calc(var(--footer-gap-rule) - var(--footer-gap-rows));
+  padding-top: var(--footer-note-gap);
+  border-top: var(--border);
+  font-size: var(--font-size-note);
 }
 
 .progress {
@@ -214,9 +302,38 @@
     font-size: var(--font-size-l);
   }
 
+  [data-screen='start'] .step__end {
+    margin-bottom: 0;
+  }
+
+  /* The photo on the left, as tall as the space allows; question and buttons on the right. */
+  [data-screen='preview'] .masthead {
+    margin-bottom: var(--masthead-gap);
+  }
+
+  .step[data-step='preview'] {
+    grid-template-rows: 1fr;
+  }
+
   .preview {
-    width: auto; /* the photo's own shape, no grey bars around it */
-    max-height: 60vh;
-    max-height: 60dvh;
+    justify-self: start;
+    height: 100%;
+    max-height: 70vh;
+    max-height: 70svh;
+  }
+
+  /* Footer: Évora 27 on the left, the logos and the note in the right column, under the buttons. */
+  .footer__inner {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--column-gap-wide);
+    max-width: var(--page-max-width-wide);
+    padding: var(--footer-padding-top) var(--page-padding-x-wide) var(--page-padding-top-wide);
+  }
+
+  .footer__logos {
+    flex: none;
+    width: var(--end-width-wide);
   }
 }

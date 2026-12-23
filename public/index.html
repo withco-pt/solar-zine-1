@@ -15,7 +15,7 @@
     <title>Solar Zine #1 – Transição</title>
     <script src="/app.js" defer></script>
   </head>
-  <body>
+  <body data-screen="start">
     <!-- The zine's glow, looping behind the page. The video is the smooth colour only (about 100 KB);
          the grain is drawn on top by the page (grain.png), so it stays sharp at any size. -->
     <div class="backdrop" aria-hidden="true">
@@ -45,10 +45,6 @@
             <button class="button button--primary button--large" type="button" data-take>Tirar fotografia</button>
             <button class="text-button" type="button" data-choose>Escolher uma fotografia existente</button>
           </div>
-          <p class="step__note">
-            Só recebemos a fotografia: não pedimos nome nem contactos, e a localização é retirada da imagem antes do
-            envio. As respostas são usadas apenas no projeto Transição.
-          </p>
         </div>
       </section>
 
@@ -59,7 +55,7 @@
 
       <!-- 3. Preview -->
       <section class="step" data-step="preview" hidden>
-        <img class="preview" data-preview alt="A sua fotografia" />
+        <div class="preview"><img class="preview__image" data-preview alt="A sua fotografia" /></div>
         <div class="step__end">
           <p class="step__text">A página está toda na fotografia e as respostas veem-se bem?</p>
           <div class="step__actions">
@@ -78,11 +74,11 @@
       <!-- 5. Thanks -->
       <section class="step" data-step="done" hidden>
         <div class="step__intro">
-          <h1 class="step__title">Obrigado!</h1>
-          <p class="step__text">Recebemos a sua resposta. Faz parte da conversa sobre a transição energética.</p>
+          <h1 class="step__title">Obrigado pela sua participação</h1>
+          <p class="step__text">Recebemos a sua fotografia com sucesso.</p>
         </div>
         <div class="step__actions step__end">
-          <button class="button button--large" type="button" data-again>Enviar outra fotografia</button>
+          <button class="button button--large" type="button" data-again>Tirar outra fotografia</button>
         </div>
       </section>
 
@@ -94,5 +90,26 @@
       <input class="visually-hidden" type="file" accept="image/*" capture="environment" data-camera tabindex="-1" />
       <input class="visually-hidden" type="file" accept="image/*" data-gallery tabindex="-1" />
     </main>
+
+    <!-- Below the first screen, on the welcome step only: the partners and the privacy note.
+         White, so it scrolls up over the glow, which stays put. -->
+    <footer class="footer" data-footer>
+      <div class="footer__inner">
+        <img class="footer__evora" src="/logos/evora-27.svg" width="251" height="44" alt="Évora 27, Capital Europeia da Cultura" />
+        <div class="footer__logos">
+          <div class="footer__partners">
+            <img class="footer__logo" src="/logos/universidade-evora.png" width="85" height="27" alt="Universidade de Évora" />
+            <img class="footer__logo" src="/logos/arteria-lab.svg" width="103" height="11" alt="_ARTERIA_LAB" />
+            <img class="footer__logo" src="/logos/with-company.svg" width="113" height="12" alt="With Company" />
+          </div>
+          <img class="footer__funders" src="/logos/cofinanciamento.svg" width="349" height="34"
+            alt="Uma iniciativa da União Europeia. Évora Câmara Municipal, República Portuguesa, Turismo de Portugal, Alentejo 2030, Portugal 2030, cofinanciado pela União Europeia" />
+          <p class="footer__note">
+            Só ficamos com a fotografia: não pedimos nome nem contactos, e a localização é retirada da imagem antes do
+            envio. As respostas são usadas apenas no projeto Transição.
+          </p>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>
