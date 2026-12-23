@@ -2,7 +2,7 @@
 
 /* ---- background: the glow video with grain on top -------------------------------------------- */
 
-/* Fixed to the bottom of the screen: the page scrolls over it and the footer (white) covers it.
+/* Fixed to the bottom of the screen: the page, footer included, scrolls over it.
    As tall as the screen with the browser's bars hidden (lvh), so it never resizes while scrolling;
    when the bars show, only its top (white) goes under them. */
 .backdrop {
@@ -182,8 +182,7 @@
 /* ---- footer: partners and the privacy note ---------------------------------------------------- */
 
 .footer {
-  position: relative; /* above the backdrop */
-  background: var(--color-bg);
+  position: relative; /* above the backdrop; transparent, so the glow shows through */
   line-height: var(--line-height-tight);
 }
 
